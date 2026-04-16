@@ -1,0 +1,28 @@
+sudo apt install mariadb-server mariadb-common maridb-client -y
+sudo systemctl restart mariadb
+sudo mariadb-upgrade
+mariadb -version
+service maiadb restart
+
+mysql -u root -p
+create database moodle default character set utf8mb4 collate utf8mb4_unicode_ci;
+create user 'noelmoodle'@'%'IDENTIFIED BY 'ubuntu';
+grant al privileges on moodle. *TO 'noeluser'@'%';
+flush privileges;
+
+nano /etc/mysql/mariadb.conf.d/50-server.cnf
+blind addres = 0.0.0.0
+
+backup:
+
+chmod +x/home/backup.sh
+crontab -e
+
+menit jam *** cd/home/&&./backup_moodle2.sh
+
+serv:
+sudo mkdir -p /home/backup
+sudo timedatectl set-timezone Asia/Makassar
+crontab -e
+menit jam * * * /bin/tar -czvf /home/backup/apache2.tar.gz /etc/apache2 >>
+/home/backup/cron.log2>&1
